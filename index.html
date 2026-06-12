@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>77 Centimetres: How F1 Got Pit Lane Speed Wrong at Monaco</title>
+    <meta
+      name="description"
+      content="F1 doesn't read your speedometer. Two timing loops, one transponder, v = d/t — and at Monaco 2026, the distance was wrong by 77 cm. An interactive 3D breakdown of the error that cost Gasly a podium, until it didn't."
+    />
+    <meta name="theme-color" content="#07070d" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- TODO: replace https://example.com with the production origin at deploy time -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://example.com/" />
+    <meta property="og:title" content="77 Centimetres: How F1 Got Pit Lane Speed Wrong at Monaco" />
+    <meta
+      property="og:description"
+      content="F1 doesn't read your speedometer. Two timing loops, one transponder, v = d/t — and at Monaco 2026, the distance was wrong by 77 cm. An interactive 3D breakdown."
+    />
+    <meta property="og:image" content="https://example.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="77 Centimetres: How F1 Got Pit Lane Speed Wrong at Monaco" />
+    <meta
+      name="twitter:description"
+      content="F1 doesn't read your speedometer. Two timing loops, one transponder, v = d/t — and at Monaco 2026, the distance was wrong by 77 cm."
+    />
+    <meta name="twitter:image" content="https://example.com/og.png" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="vignette" aria-hidden="true"></div>
+    <div id="progress" aria-hidden="true"></div>
+
+    <aside id="hud" aria-hidden="true">
+      <div class="hud-head">
+        <span>SPEED TRAP &middot; PIT LANE</span>
+        <span class="live">&#9679; LIVE</span>
+      </div>
+      <div class="hud-rows">
+        <div class="hud-row"><span class="k">Car</span><span class="v blue" id="hud-car">10 GASLY</span></div>
+        <div class="hud-row"><span class="k">Limit</span><span class="v" id="hud-limit">60.0<small>km/h</small></span></div>
+        <div class="hud-row"><span class="k">t&#8321; loop 1</span><span class="v dim" id="hud-t1">&mdash;</span></div>
+        <div class="hud-row"><span class="k">t&#8322; loop 2</span><span class="v dim" id="hud-t2">&mdash;</span></div>
+        <div class="hud-row"><span class="k">&Delta;t</span><span class="v pink" id="hud-dt">&mdash;</span></div>
+        <div class="hud-row"><span class="k">d (system)</span><span class="v" id="hud-d">26.92<small>m</small></span></div>
+        <div class="hud-row major"><span class="k">Reported</span><span class="v" id="hud-speed">&mdash;</span></div>
+      </div>
+      <div class="verdict" id="hud-verdict">AWAITING CAR</div>
+    </aside>
+
+    <main>
+      <!-- 0 · HERO -->
+      <section class="chapter hero" data-chapter="0">
+        <div class="panel">
+          <div class="kicker">MONACO <span class="dot">&middot;</span> 2026 <span class="dot">&middot;</span> FIA RIGHT OF REVIEW</div>
+          <h1>The <em>77 centimetres</em> that took a podium away.</h1>
+          <p class="sub">
+            Five drivers penalised for pit lane speeding. Margins as small as 0.1 km/h.
+            None of them were actually speeding.
+          </p>
+          <div class="scroll-cue">&#9660; SCRUB TO INVESTIGATE</div>
+        </div>
+      </section>
+
+      <!-- 1 · WHAT HAPPENED -->
+      <section class="chapter" data-chapter="1">
+        <div class="panel">
+          <div class="kicker">01 <span class="dot">&middot;</span> THE PENALTIES</div>
+          <h2>Gasly crossed the line P3. Then the timing screens said otherwise.</h2>
+          <p class="beat">
+            Pierre Gasly drove a flawless race to third. But race control flagged him twice
+            for pit lane speeding &mdash; by <span class="num red">+0.1</span> and
+            <span class="num red">+0.4 km/h</span>.
+          </p>
+          <div class="stats beat">
+            <div class="stat"><span class="k">Pit lane limit</span><span class="v">60.0 km/h</span></div>
+            <div class="stat"><span class="k">Gasly flagged</span><span class="v red">+0.1 / +0.4 km/h</span></div>
+            <div class="stat"><span class="k">Penalty</span><span class="v red">2 &times; 5s &mdash; P3 &rarr; P7</span></div>
+          </div>
+          <p class="beat">
+            He wasn&rsquo;t alone. <strong>Hamilton</strong>, <strong>Piastri</strong> and
+            <strong>Colapinto</strong> were flagged too &mdash; and <strong>Russell</strong> took a
+            drive-through, <span class="num red">P4 &rarr; P13</span>. In practice: Russell,
+            Antonelli, Albon, Alonso. Every violation within <span class="num">0.5 km/h</span> of the limit.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2 · HOW PIT SPEED IS MEASURED -->
+      <section class="chapter" data-chapter="2">
+        <div class="panel">
+          <div class="kicker">02 <span class="dot">&middot;</span> THE SENSOR</div>
+          <h2>There is no speed gun. Nothing is read from the car.</h2>
+          <p class="beat">
+            Two timing loops are buried in the asphalt. As the car passes, each loop detects its
+            FIA transponder and stamps a time &mdash; <span class="num">t&#8321;</span> at loop&nbsp;1,
+            <span class="num">t&#8322;</span> at loop&nbsp;2.
+          </p>
+          <div class="formula-card beat">
+            <div class="f">v&nbsp;=&nbsp;<span class="d">d</span>&nbsp;/&nbsp;<span class="t">&Delta;t</span></div>
+            <div class="legend">average speed = known distance &divide; measured time</div>
+          </div>
+          <p class="beat">
+            The clock is microsecond-precise. But <span class="num blue">d</span> isn&rsquo;t measured
+            live &mdash; the system has to be <strong>told</strong> how far apart the loops are.
+            The speed is only as right as that one number.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3 · THE 77 CM ERROR -->
+      <section class="chapter" data-chapter="3">
+        <div class="panel">
+          <div class="kicker">03 <span class="dot">&middot;</span> THE ERROR</div>
+          <h2>The system was told the wrong distance.</h2>
+          <div class="stats beat">
+            <div class="stat"><span class="k">Configured by FOM</span><span class="v red">2692 cm</span></div>
+            <div class="stat"><span class="k">Post-event laser scan</span><span class="v">2615 cm</span></div>
+            <div class="stat"><span class="k">Error</span><span class="v pink">77 cm</span></div>
+          </div>
+          <p class="beat">
+            Every car&rsquo;s pit lane speed was computed against a distance
+            <span class="num pink">77 cm</span> longer than reality &mdash; inflating every reading by
+            <span class="num red">&times;1.0294</span>, about <strong>3% too fast</strong>.
+          </p>
+          <p class="beat">
+            It got worse: near pit exit, by the Cadillac hospitality, drivers cutting the fast-lane
+            line drove an even <strong>shorter</strong> path than the system assumed.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4 · THE MATH THAT CONVICTED THEM -->
+      <section class="chapter" data-chapter="4">
+        <div class="panel">
+          <div class="kicker">04 <span class="dot">&middot;</span> THE FALSE POSITIVE</div>
+          <h2>Watch a legal car get convicted.</h2>
+          <p class="beat">
+            The car crosses the loops at a true <span class="num green">58.4 km/h</span> &mdash;
+            comfortably legal. Over the real <span class="num">26.15 m</span>, that takes
+            <span class="num pink">1.612 s</span>.
+          </p>
+          <div class="stats beat">
+            <div class="stat"><span class="k">System math</span><span class="v">26.92 m &divide; 1.612 s</span></div>
+            <div class="stat"><span class="k">Reported</span><span class="v red">60.1 km/h &mdash; PENALTY</span></div>
+          </div>
+          <p class="beat">
+            A car under the limit, flagged over it. Same physics, wrong constant.
+          </p>
+        </div>
+      </section>
+
+      <!-- 5 · THE VERDICT -->
+      <section class="chapter" data-chapter="5">
+        <div class="panel">
+          <div class="kicker">05 <span class="dot">&middot;</span> THE REVERSAL</div>
+          <h2>Alpine appealed. FOM re-measured. The math flipped.</h2>
+          <p class="beat">
+            FOM&rsquo;s admission of the distance error was accepted as
+            <strong>&ldquo;new, significant and relevant evidence&rdquo;</strong> &mdash; the bar a
+            right of review must clear.
+          </p>
+          <blockquote class="quote beat">
+            &ldquo;Car 10 exceeded the speed limit of 60 km/h in the pitlane.
+            We determine that it did not.&rdquo;
+            <span class="who">&mdash; FIA Stewards, final decision</span>
+          </blockquote>
+          <div class="stats beat">
+            <div class="stat"><span class="k">Recomputed</span><span class="v green">58.4 km/h &mdash; OK</span></div>
+            <div class="stat"><span class="k">Penalties</span><span class="v green">Rescinded</span></div>
+            <div class="stat"><span class="k">Gasly</span><span class="v green">P7 &rarr; P3</span></div>
+            <div class="stat"><span class="k">Hadjar</span><span class="v amber">P3 &rarr; P4</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 · PLAYGROUND -->
+      <section class="chapter playground" data-chapter="6">
+        <div class="panel">
+          <div class="kicker">06 <span class="dot">&middot;</span> INTERACTIVE</div>
+          <h2>Run your own stewards&rsquo; inquiry.</h2>
+          <p>
+            Set the car&rsquo;s true speed. Tell the system what it <em>thinks</em> the loop distance
+            is. Press DRIVE and read the verdict.
+          </p>
+          <div class="controls">
+            <div class="control">
+              <label for="pg-speed">True car speed <output id="pg-speed-out">58.4 km/h</output></label>
+              <input type="range" id="pg-speed" min="50" max="65" step="0.1" value="58.4" />
+            </div>
+            <div class="control">
+              <label for="pg-dist">System distance <output id="pg-dist-out">26.92 m</output></label>
+              <input type="range" id="pg-dist" min="25.5" max="28" step="0.01" value="26.92" />
+              <div class="note">Real loop distance fixed at <span class="num">26.15 m</span> &mdash; as the laser scan found.</div>
+            </div>
+            <button id="drive" type="button">&#9655; DRIVE</button>
+          </div>
+          <div class="readout">
+            <div class="cell"><div class="k">&Delta;t measured</div><div class="v" id="pg-dt">&mdash;</div></div>
+            <div class="cell"><div class="k">Reported speed</div><div class="v" id="pg-reported">&mdash;</div></div>
+            <div class="cell wide" id="pg-verdict-cell"><div class="v" id="pg-verdict">PRESS DRIVE</div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Based on the FIA right-of-review decision, Monaco Grand Prix 2026.
+      Sources:
+      <a href="https://www.autosport.com/f1/news/fia-overturns-gasly-penalties-restores-monaco-podium/10829441/" target="_blank" rel="noopener">Autosport</a> &middot;
+      <a href="https://www.the-race.com/formula-1/f1-monaco-gp-speeding-penalty-frenzy-explained/" target="_blank" rel="noopener">The Race</a> &middot;
+      <a href="https://www.skysports.com/f1/news/12433/13551589/alpine-request-fia-review-of-monaco-gp-pit-lane-speeding-penalties-as-pierre-gasly-left-heartbroken-after-losing-podium" target="_blank" rel="noopener">Sky Sports</a> &middot;
+      <a href="https://www.formula1.com/en/latest/article/explained-why-are-there-pit-lane-speed-limits-in-f1-and-how-are-they-measured.jc4jiWVsfbRhb62QomSf0" target="_blank" rel="noopener">Formula1.com</a>
+      <br /><br />
+      Built with Three.js &middot; All timing math runs live on this page.
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
