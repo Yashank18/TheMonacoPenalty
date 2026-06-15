@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Killed by a Stone: How a Kill Switch Ended Hülkenberg's Barcelona Race</title>
+    <meta
+      name="description"
+      content="Nico Hülkenberg's 2026 Spanish GP ended with no crash and no contact. A single stone, flung from the gravel by Liam Lawson's car, struck the FIA emergency cut-off — the 'kill switch' — and shut his Audi down completely. An interactive 3D breakdown of the freakest DNF of the season, and what that switch actually does."
+    />
+    <meta name="theme-color" content="#07080c" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="vignette" aria-hidden="true"></div>
+    <div id="progress" aria-hidden="true"></div>
+
+    <aside id="hud" aria-hidden="true">
+      <div class="hud-head">
+        <span>CAR 27 &middot; TELEMETRY</span>
+        <span class="live">&#9679; LIVE</span>
+      </div>
+      <div class="hud-rows" id="hud-rows"></div>
+      <div class="verdict" id="hud-status">RUNNING</div>
+    </aside>
+
+    <main>
+      <!-- 0 · HERO -->
+      <section class="chapter hero" data-chapter="0">
+        <div class="panel">
+          <div class="kicker">BARCELONA <span class="dot">&middot;</span> 2026 <span class="dot">&middot;</span> SPANISH GRAND PRIX</div>
+          <h1>No crash. No contact. One <em>stone</em> ended his race.</h1>
+          <p class="sub">
+            Nico Hülkenberg was running a clean race at the Circuit de Catalunya. On lap 31 his
+            Audi simply switched off &mdash; "a complete switch off and game over." It wasn't his
+            mistake. It was a single piece of gravel.
+          </p>
+          <div class="scroll-cue">&#9660; SCROLL TO INVESTIGATE</div>
+        </div>
+      </section>
+
+      <!-- 1 · THE FREAK -->
+      <section class="chapter" data-chapter="1">
+        <div class="panel">
+          <div class="kicker">01 <span class="dot">&middot;</span> THE FREAK</div>
+          <h2>The car died on track and coasted, silent, into the pits.</h2>
+          <p class="beat">
+            No spin. No impact. The telemetry just went dark, all at once &mdash; engine, hybrid,
+            hydraulics, dash. Hülkenberg rolled a powerless Audi back to the garage and climbed out.
+          </p>
+          <div class="stats beat">
+            <div class="stat"><span class="k">Driver</span><span class="v">27 H&Uuml;LKENBERG &middot; AUDI</span></div>
+            <div class="stat"><span class="k">Retired</span><span class="v red">LAP 31 &middot; DNF</span></div>
+            <div class="stat"><span class="k">Driver error?</span><span class="v green">NONE</span></div>
+          </div>
+          <p class="beat">
+            "I've never seen or heard of this happening," he said afterwards. The weirdest
+            retirement of the 2026 season had nothing to do with him.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2 · NO CONTACT -->
+      <section class="chapter" data-chapter="2">
+        <div class="panel">
+          <div class="kicker">02 <span class="dot">&middot;</span> THE TRIGGER</div>
+          <h2>Ahead of him, Liam Lawson ran wide at Turn 12.</h2>
+          <p class="beat">
+            Lawson put a wheel into the gravel on the exit of <strong>Turn 12</strong> and kicked up
+            a shower of stones. The two cars never touched &mdash; there was
+            <span class="num green">zero contact</span> between them.
+          </p>
+          <p class="beat">
+            A spinning F1 tyre throws gravel like buckshot. Most of it harmlessly peppers bodywork
+            and carbon. This time, one stone found the worst possible target.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3 · THE STONE -->
+      <section class="chapter" data-chapter="3">
+        <div class="panel">
+          <div class="kicker">03 <span class="dot">&middot;</span> THE STONE</div>
+          <h2>It struck the fire-extinguisher and the cut-off on the chassis side.</h2>
+          <p class="beat">
+            The launched gravel hit the electrical boxes on the side of Hülkenberg's Audi &mdash; the
+            fire-extinguisher trigger and the <strong>ERS emergency cut-off</strong>, the car's
+            "kill switch."
+          </p>
+          <p class="beat">
+            That one knock pulled the safety trigger. The entire car was shut down in an instant
+            &mdash; watch the subsystems drop offline, one after another.
+          </p>
+          <div class="callout beat">
+            <div class="big">A safety device, tripped by accident.</div>
+            <div class="sub">The switch did exactly what it's designed to do. Nothing was broken.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 · THE KILL SWITCH -->
+      <section class="chapter" data-chapter="4">
+        <div class="panel">
+          <div class="kicker">04 <span class="dot">&middot;</span> WHAT IT DOES</div>
+          <h2>The "E" kill switch is a deliberate, total power cut.</h2>
+          <p class="beat">
+            Every F1 car carries an emergency electrical cut-off, marked with a white
+            <strong>"E" in a red circle</strong>. There's one for the driver in the cockpit and one
+            on the bodywork that a marshal can hit from outside.
+          </p>
+          <p class="beat">
+            Flipping it opens the main battery isolation relay and does three things at once:
+          </p>
+          <div class="stats beat">
+            <div class="stat"><span class="k">Isolates</span><span class="v amber">~800 V ERS HYBRID</span></div>
+            <div class="stat"><span class="k">Cuts</span><span class="v amber">IGNITION &middot; ENGINE STOPS</span></div>
+            <div class="stat"><span class="k">Kills</span><span class="v amber">ALL ELECTRONICS</span></div>
+          </div>
+          <p class="beat">
+            Why? <strong>Safety.</strong> After a crash, a marshal must be able to make a hybrid car
+            instantly inert &mdash; no high-voltage shock, no engine restart &mdash; before touching it.
+            The switch is meant to save a life. Here, a stone tripped it for no reason at all.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4½ · ANATOMY OF THE “E” (photo deep-dive, not a 3D chapter) -->
+      <section class="deepdive" id="anatomy">
+        <div class="dd-inner">
+          <div class="kicker">04&frac12; <span class="dot">&middot;</span> ANATOMY OF THE &ldquo;E&rdquo;</div>
+          <h2>What the kill switch actually is.</h2>
+          <p class="lead">
+            The marking that ended Hülkenberg's race is one of the oldest safety devices on a
+            Formula 1 car &mdash; a single red &ldquo;E&rdquo; that has lived on the bodywork since
+            <strong>1970</strong>. Here's what it looks like, and what's behind it.
+          </p>
+
+          <div class="dd-figs">
+            <figure>
+              <img src="/switch/ebadge.jpg" alt="The red E electrical cut-off decal on carbon bodywork"
+                   loading="lazy" onerror="this.onerror=null;this.src='/switch/ebadge.svg'" />
+              <figcaption><strong>The &ldquo;E&rdquo; decal.</strong> A white E in a red circle (~105&nbsp;mm), with a pull-lever beside it. This is the box the gravel struck.</figcaption>
+            </figure>
+            <figure>
+              <img src="/switch/cockpit.jpg" alt="Cockpit and external triggers for the cut-off"
+                   loading="lazy" onerror="this.onerror=null;this.src='/switch/cockpit.svg'" />
+              <figcaption><strong>Two triggers.</strong> A rotary switch in the cockpit for the driver, and the external &ldquo;E&rdquo; pull a marshal can reach from outside.</figcaption>
+            </figure>
+            <figure>
+              <img src="/switch/isolator.jpg" alt="A rotary FIA battery isolator switch"
+                   loading="lazy" onerror="this.onerror=null;this.src='/switch/isolator.svg'" />
+              <figcaption><strong>The isolator.</strong> Behind the decal sits a master battery isolator that physically opens the main circuit &mdash; the &ldquo;OFF&rdquo; that kills everything.</figcaption>
+            </figure>
+          </div>
+
+          <div class="dd-grid">
+            <div class="dd-card">
+              <div class="n">01</div>
+              <h3>Born as a fire warning</h3>
+              <p>Since 1970 the red &ldquo;E&rdquo; has marked the onboard <strong>fire-extinguisher</strong> pull &mdash; so a marshal knows exactly where to discharge it on a burning car.</p>
+            </div>
+            <div class="dd-card">
+              <div class="n">02</div>
+              <h3>Now a power kill too</h3>
+              <p>In the turbo-hybrid era the same lever also <strong>isolates the electrical system</strong> &mdash; fuel pump and the ~800&nbsp;V ERS battery &mdash; in one pull.</p>
+            </div>
+            <div class="dd-card">
+              <div class="n">03</div>
+              <h3>Inside and out</h3>
+              <p>There are <strong>two ways</strong> to trip it: a switch the driver reaches in the cockpit, and an external &ldquo;E&rdquo; a marshal can pull without climbing in.</p>
+            </div>
+            <div class="dd-card">
+              <div class="n">04</div>
+              <h3>Why it exists</h3>
+              <p>Pulling it makes a crashed hybrid <strong>instantly inert</strong>: no high-voltage shock, no sparks near leaking fuel, engine off, extinguisher firing. A life-saver &mdash; tripped here by a pebble.</p>
+            </div>
+          </div>
+
+          <p class="dd-note">
+            Figures above are illustrations. Real photographs of the &ldquo;E&rdquo; switch:
+            <a href="https://www.motorsport.com/f1/news/five-hidden-features-on-an-f1-car-that-you-might-not-have-noticed-what-does-the-windscreen-and-skid/10599062/" target="_blank" rel="noopener">Motorsport.com</a> &middot;
+            <a href="https://scuderiafans.com/what-are-the-marshal-safety-buttons-on-formula-1-cars/" target="_blank" rel="noopener">Marshal buttons explained</a> &middot;
+            <a href="https://f1.quora.com/Whats-that-red-E-sticker-on-F1-cars" target="_blank" rel="noopener">What's that red &ldquo;E&rdquo;?</a>
+            To bundle your own, drop <code>ebadge.jpg</code> / <code>cockpit.jpg</code> / <code>isolator.jpg</code> into <code>public/switch/</code>.
+          </p>
+        </div>
+      </section>
+
+      <!-- 5 · GAME OVER -->
+      <section class="chapter" data-chapter="5">
+        <div class="panel">
+          <div class="kicker">05 <span class="dot">&middot;</span> GAME OVER</div>
+          <h2>With no power, there was nothing to restart. He coasted away.</h2>
+          <p class="beat">
+            A tripped cut-off isn't a glitch you reset on the wheel &mdash; it's a hard shutdown.
+            The Audi had no drive, no ERS, no power steering. Hülkenberg coasted off and parked it.
+          </p>
+          <blockquote class="quote beat">
+            "It hit some electric boxes, pulled the safety trigger on the side of the car, and that
+            completely killed the entire car. A complete switch off and game over."
+            <span class="who">&mdash; Nico H&uuml;lkenberg</span>
+          </blockquote>
+          <div class="stats beat">
+            <div class="stat"><span class="k">Cause</span><span class="v amber">FLUNG GRAVEL</span></div>
+            <div class="stat"><span class="k">Fault</span><span class="v green">NOT THE DRIVER</span></div>
+            <div class="stat"><span class="k">Odds</span><span class="v">~1 IN A SEASON</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 · INTERACTIVE -->
+      <section class="chapter playground" data-chapter="6">
+        <div class="panel">
+          <div class="kicker">06 <span class="dot">&middot;</span> INTERACTIVE</div>
+          <h2>Trip the switch yourself.</h2>
+          <p>
+            Fling the gravel at the cut-off and watch the same cascade that ended his race: every
+            subsystem falling offline until the car is dead. Then reset and run it again.
+          </p>
+          <div class="controls">
+            <button id="kill" type="button">&#9650; FLING GRAVEL</button>
+            <button id="reset" type="button">&#8635; RESET</button>
+          </div>
+          <div class="readout">
+            <div class="cell"><div class="k">Systems offline</div><div class="v" id="pg-offline">0 / 6</div></div>
+            <div class="cell wide" id="pg-status-cell"><div class="k">Car status</div><div class="v" id="pg-status">ARMED</div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Based on Audi's account of Nico Hülkenberg's retirement, 2026 Spanish Grand Prix, Circuit de Catalunya.
+      Sources:
+      <a href="https://www.racefans.net/2026/06/14/hulkenbergs-bizarre-retirement-caused-by-gravel-hitting-cars-kill-switch/" target="_blank" rel="noopener">RaceFans</a> &middot;
+      <a href="https://www.formula1.com/en/video/hulkenberg-reveals-gravel-caused-complete-switch-off-and-game-over-for-him-in-barcelona.1867985383704635950" target="_blank" rel="noopener">Formula1.com</a> &middot;
+      <a href="https://www.planetf1.com/news/audi-bizarre-retirement-hulkenberg-lawson-gravel-incident-barcelona-gp" target="_blank" rel="noopener">PlanetF1</a> &middot;
+      <a href="https://www.the-race.com/formula-1/hulkenberg-freak-retirement-f1-barcelona-gp-lawson-no-contact/" target="_blank" rel="noopener">The Race</a> &middot;
+      <a href="https://racingnews365.com/liam-lawson-stunned-after-killing-f1-rivals-car-in-freak-incident" target="_blank" rel="noopener">RacingNews365</a>
+      <br /><br />
+      Built with Three.js &middot; every subsystem and the coast physics run live on this page.
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
