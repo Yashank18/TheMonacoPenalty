@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="A rotary FIA battery isolator switch, the physical master cut-off">
+  <defs>
+    <linearGradient id="ibg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#20222a"/>
+      <stop offset="1" stop-color="#121319"/>
+    </linearGradient>
+    <radialGradient id="knob" cx="0.38" cy="0.32" r="0.8">
+      <stop offset="0" stop-color="#ff394a"/>
+      <stop offset="0.7" stop-color="#cc0e22"/>
+      <stop offset="1" stop-color="#8a0014"/>
+    </radialGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd23a"/>
+      <stop offset="1" stop-color="#e0a800"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="480" height="320" fill="url(#ibg)"/>
+
+  <!-- mounting plate -->
+  <rect x="120" y="60" width="240" height="200" rx="10" fill="url(#plate)" stroke="#0c0c10" stroke-width="3"/>
+  <rect x="120" y="60" width="240" height="40" rx="10" fill="#0c0c10"/>
+  <text x="240" y="86" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" letter-spacing="3" fill="#ffd23a">MASTER · FIA</text>
+
+  <!-- bolts -->
+  <g fill="#1a1a1f">
+    <circle cx="140" cy="120" r="6"/><circle cx="340" cy="120" r="6"/>
+    <circle cx="140" cy="240" r="6"/><circle cx="340" cy="240" r="6"/>
+  </g>
+
+  <!-- OFF / ON markings -->
+  <text x="172" y="170" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-weight="700" font-size="18" fill="#101010">OFF</text>
+  <text x="312" y="170" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-weight="700" font-size="18" fill="#101010">ON</text>
+
+  <!-- rotary knob -->
+  <g transform="translate(240 180)">
+    <circle r="58" fill="#0c0c10"/>
+    <circle r="50" fill="url(#knob)" stroke="#5a0010" stroke-width="2"/>
+    <!-- pointer set to OFF (left) -->
+    <rect x="-46" y="-8" width="46" height="16" rx="6" fill="#fff" transform="rotate(-30)"/>
+    <circle r="9" fill="#fff" fill-opacity="0.85"/>
+  </g>
+
+  <text x="240" y="296" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" letter-spacing="2" fill="#8b909c">ROTARY BATTERY ISOLATOR</text>
+</svg>
